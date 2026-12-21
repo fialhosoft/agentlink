@@ -11,13 +11,10 @@ use std::process::Command;
 const EXIT_PENDING: i32 = 2;
 
 fn agentlink() -> PathBuf {
-    // Cargo builds integration-test binaries next to the crate's own binaries.
-    let mut path = std::env::current_exe().expect("test binary path");
-    path.pop();
-    if path.ends_with("deps") {
-        path.pop();
-    }
-    path.join(format!("agentlink{}", std::env::consts::EXE_SUFFIX))
+    // Cargo builds the binary before integration tests and hands over its path.
+    // Guessing the path from the test binary's location broke once Cargo moved
+    // build output out of `target/<profile>/`.
+    PathBuf::from(env!("CARGO_BIN_EXE_agentlink"))
 }
 
 struct Run {

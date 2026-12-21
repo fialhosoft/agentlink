@@ -409,7 +409,7 @@ mod tests {
 
         assert_eq!(report.retired, 1);
         assert!(!ws.exists(".cursor/skills"));
-        assert!(lock.entries.is_empty());
+        assert_eq!(lock.entries, Vec::<LockEntry>::new());
         // A link was removed, never the tree it pointed at.
         assert!(ws.exists(".agents/skills/deploy/SKILL.md"));
     }
@@ -433,6 +433,6 @@ mod tests {
         assert_eq!(report.retired, 0);
         assert!(ws.exists(".cursor/skills/deploy/SKILL.md"));
         // Dropping the claim is what keeps the next run from reporting it again.
-        assert!(lock.entries.is_empty());
+        assert_eq!(lock.entries, Vec::<LockEntry>::new());
     }
 }

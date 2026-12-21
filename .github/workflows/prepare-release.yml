@@ -20,7 +20,7 @@ jobs:
     name: Refresh the release pull request
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           # PrepareRelease reads tags and history to work out the last release.
           fetch-depth: 0
