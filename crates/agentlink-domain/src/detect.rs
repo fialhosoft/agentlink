@@ -66,12 +66,15 @@ mod tests {
         ws.add_file("AGENTS.md", "# rules\n");
         ws.add_dir(".agents/skills");
 
-        assert!(ids(&registry(), &ws).is_empty());
+        assert_eq!(ids(&registry(), &ws), Vec::<String>::new());
     }
 
     #[test]
     fn an_empty_workspace_detects_nothing() {
-        assert!(ids(&registry(), &FakeWorkspace::unix()).is_empty());
+        assert_eq!(
+            ids(&registry(), &FakeWorkspace::unix()),
+            Vec::<String>::new()
+        );
     }
 
     #[test]

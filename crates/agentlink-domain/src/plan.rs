@@ -922,7 +922,10 @@ mod tests {
             Via::Symlink,
         );
 
-        assert!(retire_with(&ws, &lock, &["cursor", "claude-code"]).is_empty());
+        assert_eq!(
+            retire_with(&ws, &lock, &["cursor", "claude-code"]),
+            Vec::<Step>::new()
+        );
     }
 
     #[test]
