@@ -197,7 +197,10 @@ fn symlinks_store_a_relative_target_so_the_workspace_can_move() {
         "symlink stored an absolute target ({stored:?}), which breaks when the workspace moves"
     );
     // A relative link can never go stale from a move, so `doctor` stays quiet.
-    assert!(ws.stale_junctions(&[rel(".claude/skills")]).is_empty());
+    assert_eq!(
+        ws.stale_junctions(&[rel(".claude/skills")]),
+        Vec::<(RelPath, String)>::new()
+    );
 }
 
 #[cfg(windows)]
