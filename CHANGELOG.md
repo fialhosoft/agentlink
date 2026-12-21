@@ -11,6 +11,18 @@ Nothing is written here by hand. Each pull request adds a change file under
 below — so unreleased changes live in that directory, not in this file. See
 [CONTRIBUTING.md](CONTRIBUTING.md#documenting-a-change) for how to write one.
 
+## 0.0.3 (2026-12-21)
+
+### Changed
+
+#### Releases are cut from change files, not from hand-edited version numbers
+
+Every pull request now documents its own user-visible changes in a
+`.changeset/` file, and CI refuses a pull request that adds none. Merging to
+`main` opens a release pull request that compiles those files into
+`CHANGELOG.md`, bumps the workspace version and empties `.changeset/`; merging
+*that* tags the release and runs the whole publish pipeline in one go.
+
 ## 0.0.2 (2026-08-02)
 
 ### Added
